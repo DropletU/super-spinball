@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://sciwlbgughb7"]
+
+[ext_resource type="Texture2D" uid="uid://cme0210hptpki" path="res://Assets/Pinball.png" id="1_g8hag"]
+[ext_resource type="Script" uid="uid://bjtgtmjmxv2rf" path="res://Scripts/bouncer_2d.gd" id="1_nxuvm"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bhunq"]
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 16.0
+
+[node name="Bouncer" type="StaticBody2D" unique_id=133232386]
+physics_material_override = SubResource("PhysicsMaterial_bhunq")
+script = ExtResource("1_nxuvm")
+
+[node name="BouncerSprite" type="Sprite2D" parent="." unique_id=1076579718]
+modulate = Color(1, 0, 0, 1)
+texture_filter = 1
+position = Vector2(0.5, 0.5)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("1_g8hag")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=903722711]
+shape = SubResource("CircleShape2D_bhunq")

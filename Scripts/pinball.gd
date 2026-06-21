@@ -2,12 +2,13 @@ extends RigidBody2D
 
 ## The base [member bounce] value in [member physics_material_override]. [br]
 ## This is automatically set to that value in [method _ready].
-var base_restitution:=1.0
+var base_restitution: float
 ## The base [member friction] value in [member physics_material_override]. [br]
 ## This is automatically set to that value in [method _ready].
-var base_friction:=1.0
+var base_friction: float
 
 func _ready() -> void:
+	body_entered.connect(_on_body_entered)
 	base_restitution=physics_material_override.bounce
 	base_friction=physics_material_override.friction
 	
@@ -39,4 +40,18 @@ func full_reset():
 	reset_bounce()
 	reset_friction()
 	reset_gravity()
+	
+
+func bouncer_bounce(multiplier:float, direction: Vector2):
+	var velo:=linear_velocity.length()*multiplier
+	linear_velocity=velo*direction
+	angular_velocity*=multiplier
+	
+
+func _on_body_entered(body: Node):
+	print("hello")
+	if body.is_in_group("Bouncer"):
+		print("hi")
+		var dir: Vector2 = (global_position-body.global_position).normalized()
+		bouncer_bounce(body.multiplier, dir)
 	

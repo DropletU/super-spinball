@@ -1,6 +1,6 @@
-res://Test Scenes/area_2d.tscn
-res://Resources/ParticleMaterials/base_background_particles.tres
-res://Class Scripts/particle_area_2d.gd
 res://Scenes/main.tscn
-res://Scenes/pinball.tscn
 res://Scripts/pinball.gd
+res://Scenes/pinball.tscn
+res://Prefabs/bouncer.tscn
+res://Scripts/bouncer_2d.gd
+res://Class Scripts/particle_area_2d.gd
