@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://sciwlbgughb7" path="res://Prefabs/bouncer.tscn" id="4_jjvhh"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bhunq"]
-bounce = 1.0
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_sn0t7"]
 
@@ -19,7 +18,7 @@ size = Vector2(630.5, 235)
 [node name="Main" type="Node2D" unique_id=973062566]
 
 [node name="Bouncer" parent="." unique_id=133232386 instance=ExtResource("4_jjvhh")]
-position = Vector2(542, 484)
+position = Vector2(863, 491)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1162852123]
 position = Vector2(272, 544)
@@ -43,4 +42,4 @@ metadata/_custom_type_script = "uid://c5egcyasojqn5"
 shape = SubResource("RectangleShape2D_bhunq")
 
 [node name="Pinball" parent="." unique_id=1624223044 instance=ExtResource("1_jjgbg")]
-position = Vector2(543, 417)
+position = Vector2(846, 424.00003)

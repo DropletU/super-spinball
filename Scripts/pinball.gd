@@ -49,7 +49,6 @@ func bouncer_bounce(multiplier:float, direction: Vector2):
 	
 
 func _on_body_entered(body: Node):
-	print("hello")
 	if body.is_in_group("Bouncer"):
 		print("hi")
 		var dir: Vector2 = (global_position-body.global_position).normalized()

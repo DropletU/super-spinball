@@ -23,6 +23,7 @@ window/stretch/aspect="expand"
 [global_group]
 
 Pinball="One of the pinballs on screen"
+Bouncer="Bouncers"
 
 [physics]
 
