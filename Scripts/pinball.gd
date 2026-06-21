@@ -27,3 +27,16 @@ func set_friction(value:float):
 func reset_friction():
 	physics_material_override.friction=base_friction
 	
+
+func flip_gravity():
+	gravity_scale=-1.0
+	
+
+func reset_gravity():
+	gravity_scale=1.0
+
+func full_reset():
+	reset_bounce()
+	reset_friction()
+	reset_gravity()
+	

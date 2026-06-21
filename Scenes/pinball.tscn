@@ -8,7 +8,7 @@ bounce = 0.7
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
 
-[node name="Pinball" type="RigidBody2D" unique_id=905561254]
+[node name="Pinball" type="RigidBody2D" unique_id=905561254 groups=["Pinball"]]
 rotation = -0.0018750186
 mass = 0.08
 physics_material_override = SubResource("PhysicsMaterial_jjgbg")

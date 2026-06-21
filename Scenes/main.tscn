@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://d3h5cmbl1f6n8"]
 
 [ext_resource type="PackedScene" uid="uid://d03t1wadbqpnl" path="res://Scenes/pinball.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://c5egcyasojqn5" path="res://Class Scripts/particle_area_2d.gd" id="2_8gbba"]
+[ext_resource type="Material" uid="uid://c44dh47t4sypx" path="res://Resources/ParticleMaterials/base_background_particles.tres" id="3_jjvhh"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bhunq"]
 
@@ -9,13 +11,16 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6f8o3"]
 size = Vector2(517.2071, 75)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(255, 235)
+
 [node name="Main" type="Node2D" unique_id=973062566]
 
 [node name="Pinball" parent="." unique_id=1624223044 instance=ExtResource("1_jjgbg")]
 position = Vector2(266, 159)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1162852123]
-position = Vector2(268, 248)
+position = Vector2(272, 544)
 physics_material_override = SubResource("PhysicsMaterial_bhunq")
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=583102412]
@@ -25,3 +30,13 @@ texture = SubResource("PlaceholderTexture2D_sn0t7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=260706433]
 position = Vector2(194.60358, 6.1035156e-05)
 shape = SubResource("RectangleShape2D_6f8o3")
+
+[node name="ParticleArea2D" type="Area2D" parent="." unique_id=877036965]
+position = Vector2(261, 321)
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+area_type = "Flipped Gravity"
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParticleArea2D" unique_id=946052297]
+shape = SubResource("RectangleShape2D_bhunq")
