@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d03t1wadbqpnl"]
+
+[ext_resource type="Texture2D" uid="uid://cme0210hptpki" path="res://Assets/Pinball.png" id="1_3qe37"]
+[ext_resource type="Script" uid="uid://cshxbcmeg8knb" path="res://Scripts/pinball.gd" id="1_51l48"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jjgbg"]
+bounce = 0.7
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+
+[node name="Pinball" type="RigidBody2D" unique_id=905561254]
+rotation = -0.0018750186
+mass = 0.08
+physics_material_override = SubResource("PhysicsMaterial_jjgbg")
+script = ExtResource("1_51l48")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1887129662]
+shape = SubResource("CircleShape2D_bhunq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=503732936]
+texture_filter = 1
+position = Vector2(2.9802322e-08, 2.9802322e-08)
+scale = Vector2(0.31250003, 0.31250003)
+texture = ExtResource("1_3qe37")

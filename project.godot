@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Super Spinball"
+run/main_scene="uid://d3h5cmbl1f6n8"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

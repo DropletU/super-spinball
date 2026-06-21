@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c0vc0hqfd28q4"]
+
+[ext_resource type="Material" uid="uid://c44dh47t4sypx" path="res://Resources/ParticleMaterials/base_background_particles.tres" id="1_m626n"]
+
+[sub_resource type="GDScript" id="GDScript_de8p6"]
+script/source = "extends Area2D
+
+
+var collider: CollisionShape2D
+
+@export var particle_material: ParticleProcessMaterial
+# Particle Colors
+@export_enum(\"Gray\", \"Green\", \"Cyan\", \"Pink\") var particle_color: String = \"Gray\":
+	set(col):
+		match col:
+			\"Gray\":
+				particle_color = \"Gray\"
+				color_chosen = Color.GRAY
+			\"Green\":
+				particle_color = \"Green\"
+				color_chosen = Color.GREEN
+			\"Cyan\":
+				particle_color = \"Cyan\"
+				color_chosen = Color.CYAN
+			\"Pink\":
+				particle_color = \"Pink\"
+				color_chosen = Color.PINK
+var color_chosen: Color = Color.GRAY
+
+var gpu_particles:=GPUParticles2D.new()
+
+
+func _ready() -> void:
+	for child in get_children():
+		if is_instance_of(child, CollisionShape2D):
+			collider=child
+	
+	gpu_particles.process_material=particle_material
+	
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkt6e"]
+
+[node name="Area2D" type="Area2D" unique_id=1066232847]
+script = SubResource("GDScript_de8p6")
+particle_material = ExtResource("1_m626n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1176686627]
+shape = SubResource("RectangleShape2D_rkt6e")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=304548748]
