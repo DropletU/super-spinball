@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cw6i188fx1hfo"]
+
+[ext_resource type="Script" uid="uid://dr1rxdxbsnhxk" path="res://slingshot_2d.gd" id="1_udj8y"]
+[ext_resource type="PackedScene" uid="uid://d03t1wadbqpnl" path="res://Scenes/pinball.tscn" id="2_p4ktd"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bhunq"]
+friction = 0.0
+
+[sub_resource type="CurveTexture" id="CurveTexture_2r0jt"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_riqys"]
+radius = 13.0
+height = 86.0
+
+[node name="Slingshot2D" type="StaticBody2D" unique_id=2082727768]
+physics_material_override = SubResource("PhysicsMaterial_bhunq")
+script = ExtResource("1_udj8y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=790743155]
+position = Vector2(-2.9802322e-07, -1.9073486e-06)
+scale = Vector2(0.1015625, 86)
+texture = SubResource("CurveTexture_2r0jt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1371842402]
+shape = SubResource("CapsuleShape2D_riqys")
+
+[node name="Pinball" parent="." unique_id=905561254 instance=ExtResource("2_p4ktd")]
+position = Vector2(17, -79)

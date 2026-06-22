@@ -1,18 +1,21 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1782038725
+::res://::1782098515
 icon.svg::CompressedTexture2D::2572726412934026994::1781921945::1781921952::1::::<><><>0<>0<>b8b5ab3b84d44321869491ab54b0a4c9<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 README.md::TextFile::-1::1781922007::0::1::::<><><>0<>0<><>::
 ::res://Assets/::1781922854
 Pinball.png::CompressedTexture2D::5624932547879495232::1781922841::1781922854::1::::<><><>0<>0<>525d6e8a992d5fa7a3f17351aedee551<>res://.godot/imported/Pinball.png-04293607749238e1af97dc7f9bf561ef.ctex::
-::res://Class Scripts/::1782030127
-particle_area_2d.gd::GDScript::6887133322485143808::1782030127::0::1::::ParticleArea2D<>Area2D<><>0<>0<><>::
+::res://Class Scripts/::1782041601
+particle_area_2d.gd::GDScript::6887133322485143808::1782041601::0::1::::ParticleArea2D<>Area2D<><>0<>0<><>::
+::res://Prefabs/::1782042507
+bouncer.tscn::PackedScene::1268053544001981134::1782042507::0::1::::<><><>0<>0<><>::uid://cme0210hptpki::::res://Assets/Pinball.png<>uid://bjtgtmjmxv2rf::::res://Scripts/bouncer_2d.gd
 ::res://Resources/::1782028056
 ::res://Resources/ParticleMaterials/::1782029421
 base_background_particles.tres::ParticleProcessMaterial::6868381012806166453::1782029421::0::1::::<><><>0<>0<><>::
-::res://Scenes/::1782030136
-main.tscn::PackedScene::9140826030953205439::1782030136::0::1::::<><><>0<>0<><>::uid://d03t1wadbqpnl::::res://Scenes/pinball.tscn<>uid://c5egcyasojqn5::::res://Class Scripts/particle_area_2d.gd<>uid://c44dh47t4sypx::::res://Resources/ParticleMaterials/base_background_particles.tres
-pinball.tscn::PackedScene::8972986928299869041::1782030084::0::1::::<><><>0<>0<><>::uid://cme0210hptpki::::res://Assets/Pinball.png<>uid://cshxbcmeg8knb::::res://Scripts/pinball.gd
-::res://Scripts/::1782030008
-pinball.gd::GDScript::6052089597552159051::1782030008::0::1::::<>RigidBody2D<><>0<>0<><>::
+::res://Scenes/::1782044274
+main.tscn::PackedScene::9140826030953205439::1782044274::0::1::::<><><>0<>0<><>::uid://d03t1wadbqpnl::::res://Scenes/pinball.tscn<>uid://sciwlbgughb7::::res://Prefabs/bouncer.tscn
+pinball.tscn::PackedScene::8972986928299869041::1782042477::0::1::::<><><>0<>0<><>::uid://cme0210hptpki::::res://Assets/Pinball.png<>uid://cshxbcmeg8knb::::res://Scripts/pinball.gd
+::res://Scripts/::1782042507
+bouncer_2d.gd::GDScript::3057742330563579531::1782041576::0::1::::<>StaticBody2D<><>0<>0<><>::
+pinball.gd::GDScript::6052089597552159051::1782042507::0::1::::<>RigidBody2D<><>0<>0<><>::
 ::res://Test Scenes/::1782029018
 area_2d.tscn::PackedScene::6571080862618030057::1782029018::0::1::::<><><>0<>0<><>::uid://c44dh47t4sypx::::res://Resources/ParticleMaterials/base_background_particles.tres
