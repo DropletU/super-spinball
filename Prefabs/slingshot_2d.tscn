@@ -22,3 +22,13 @@ texture = SubResource("CurveTexture_2r0jt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1371842402]
 shape = SubResource("CapsuleShape2D_riqys")
+
+[node name="CenterMarker" type="Marker2D" parent="." unique_id=1501001714]
+
+[node name="ClockwiseEndMarker" type="Marker2D" parent="." unique_id=98109359]
+position = Vector2(0, -68)
+gizmo_extents = 5.0
+
+[node name="AntiClockwiseEndMarker" type="Marker2D" parent="." unique_id=606816865]
+position = Vector2(0, 68)
+gizmo_extents = 5.0

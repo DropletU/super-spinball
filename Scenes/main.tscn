@@ -14,7 +14,7 @@ size = Vector2(517.2071, 75)
 [node name="Main" type="Node2D" unique_id=973062566]
 
 [node name="Bouncer" parent="." unique_id=133232386 instance=ExtResource("4_jjvhh")]
-position = Vector2(863, 491)
+position = Vector2(335, 318)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1162852123]
 position = Vector2(272, 544)
@@ -29,10 +29,10 @@ position = Vector2(194.60358, 6.1035156e-05)
 shape = SubResource("RectangleShape2D_6f8o3")
 
 [node name="Pinball" parent="." unique_id=1624223044 instance=ExtResource("1_jjgbg")]
-position = Vector2(399.00003, 351.00006)
+position = Vector2(594, 422.00003)
 
 [node name="Slingshot2D" parent="." unique_id=703248818 instance=ExtResource("3_8gbba")]
-position = Vector2(383, 372)
-rotation = -2.0943952
+position = Vector2(358, 379)
+rotation = 4.1887903
 activator_key = "D"
-rotate_direction = 1
+rotate_direction = 2

@@ -5,18 +5,8 @@ extends StaticBody2D
 var activator_key: String = "A"
 var keycode: Key
 
-enum RotateDirs { CLOCKWISE, ANTICLOCKWISE }
-@export var rotate_direction: RotateDirs = RotateDirs.CLOCKWISE:
-	set(v):
-		match v:
-			RotateDirs.CLOCKWISE:
-				for child in get_children():
-					child.position.y=-34
-					slingshot_rotation=60.0
-			RotateDirs.ANTICLOCKWISE:
-				for child in get_children():
-					slingshot_rotation=-60.0
-					child.position.y=34
+enum RotateDirs { BASE, CLOCKWISE, ANTICLOCKWISE }
+@export var rotate_direction: RotateDirs: set = set_rotate_dir
 
 
 var rotate_tween: Tween
@@ -25,6 +15,8 @@ var current_angle: float
 var slingshot_rotation: float
 
 func _ready() -> void:
+	if rotate_direction==RotateDirs.BASE:
+		rotate_direction=RotateDirs.CLOCKWISE
 	base_angle=rotation_degrees
 	current_angle=rotation_degrees
 	keycode = OS.find_keycode_from_string(activator_key)
@@ -50,6 +42,24 @@ func _apply_rotation(angle: float):
 	rotation_degrees=current_angle
 	
 
+func set_rotate_dir(rotate_dir):
+	match rotate_dir:
+		RotateDirs.CLOCKWISE:
+			set_offset_from_rotation(1)
+			rotate_direction=rotate_dir
+		RotateDirs.ANTICLOCKWISE:
+			set_offset_from_rotation(-1)
+			rotate_direction=rotate_dir
+		_:
+			set_offset_from_rotation(1)
+			rotate_direction=RotateDirs.CLOCKWISE
+	
+
+func set_offset_from_rotation(rot: int):
+	for child in get_children():
+		child.position.y=-34*rot
+	slingshot_rotation=60.0*rot
+	
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if GameManager.state!=GameManager.GameState.PLAYING:
