@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d3h5cmbl1f6n8"]
 
 [ext_resource type="PackedScene" uid="uid://d03t1wadbqpnl" path="res://Scenes/pinball.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://cw6i188fx1hfo" path="res://Prefabs/slingshot_2d.tscn" id="3_8gbba"]
 [ext_resource type="PackedScene" uid="uid://sciwlbgughb7" path="res://Prefabs/bouncer.tscn" id="4_jjvhh"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bhunq"]
@@ -28,4 +29,10 @@ position = Vector2(194.60358, 6.1035156e-05)
 shape = SubResource("RectangleShape2D_6f8o3")
 
 [node name="Pinball" parent="." unique_id=1624223044 instance=ExtResource("1_jjgbg")]
-position = Vector2(863.0001, 454.00003)
+position = Vector2(399.00003, 351.00006)
+
+[node name="Slingshot2D" parent="." unique_id=703248818 instance=ExtResource("3_8gbba")]
+position = Vector2(383, 372)
+rotation = -2.0943952
+activator_key = "D"
+rotate_direction = 1

@@ -1,2 +1,7 @@
 res://slingshot_2d.gd
 res://Prefabs/slingshot_2d.tscn
+res://Global Scripts/GameManager.gd
+res://Scripts/pinball.gd
+res://Scenes/pinball.tscn
+res://Scenes/main.tscn
+res://Prefabs/anticlockwise_slingshot_2d.tscn
