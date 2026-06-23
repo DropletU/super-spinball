@@ -16,6 +16,5 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	
 
 func _button_smashed(speed: float, strength):
-	print(speed)
-	print(strength)
+	pass
 	
