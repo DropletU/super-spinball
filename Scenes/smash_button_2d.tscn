@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://33dkc1hpfkw6"]
+
+[ext_resource type="Script" uid="uid://bix3e2lk4n7lo" path="res://Scripts/smash_button_2d.gd" id="1_ewk0w"]
+[ext_resource type="Texture2D" uid="uid://d2a302v30ned5" path="res://Assets/Button.png" id="3_2e5fj"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_cbe45"]
+bounce = 0.45
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(48, 26.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(74, 30)
+
+[node name="SmashButton2D" type="StaticBody2D" unique_id=1110588854]
+physics_material_override = SubResource("PhysicsMaterial_cbe45")
+script = ExtResource("1_ewk0w")
+
+[node name="Button" type="Area2D" parent="." unique_id=738057037]
+
+[node name="ButtonPressSprite" type="Sprite2D" parent="Button" unique_id=114726860]
+position = Vector2(0, -15)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_2e5fj")
+vframes = 2
+
+[node name="ButtonCollision" type="CollisionShape2D" parent="Button" unique_id=1211118098]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_riqys")
+
+[node name="ButtonBaseSprite" type="Sprite2D" parent="." unique_id=1930894394]
+position = Vector2(0, 10)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_2e5fj")
+vframes = 2
+frame = 1
+
+[node name="BaseCollision" type="CollisionShape2D" parent="." unique_id=111700783]
+position = Vector2(0, 13)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[connection signal="body_entered" from="Button" to="." method="_on_button_body_entered"]
