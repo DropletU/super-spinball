@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cw6i188fx1hfo"]
 
-[ext_resource type="Script" uid="uid://dr1rxdxbsnhxk" path="res://slingshot_2d.gd" id="1_udj8y"]
+[ext_resource type="Script" uid="uid://dr1rxdxbsnhxk" path="res://Scripts/slingshot_2d.gd" id="1_udj8y"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bhunq"]
 friction = 0.0

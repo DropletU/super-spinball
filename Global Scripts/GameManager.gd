@@ -11,8 +11,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var event_key = event as InputEventKey
 	if event_key.keycode==KEY_SHIFT and not event_key.is_echo() and event_key.is_pressed():
 		var instance: = pinball.instantiate()
-		instance.position=Vector2(371, 356)
-		get_tree().root.add_child(instance)
+		instance.position = get_tree().current_scene.get_global_mouse_position()
+		get_tree().current_scene.add_child(instance)
 	
 
 func _button_smashed(speed: float, strength):
