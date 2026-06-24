@@ -1,3 +1,6 @@
 res://Scenes/main.tscn
 res://addons/phantom_camera/themes/theme.tres
-res://Global Scripts/GameManager.gd
+res://Scripts/collision_line_2d.gd
+res://Test Scenes/collision_line_2d.tscn
+res://Scripts/pinball.gd
+res://Scripts/slingshot_2d.gd

@@ -48,6 +48,11 @@ func bouncer_bounce(multiplier:float, direction: Vector2):
 	angular_velocity*=multiplier
 	
 
+func boost_to(speed: float, direction: Vector2):
+	linear_velocity=speed*direction
+	angular_velocity*=speed/100.0
+	
+
 func _on_body_entered(body: Node):
 	if body.is_in_group("Bouncer"):
 		var dir: Vector2 = (global_position-body.global_position).normalized()

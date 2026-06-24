@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d33r0ffjin6jb"]
+
+[ext_resource type="Script" uid="uid://bb1fjrf0tomer" path="res://Scripts/boost_area_2d.gd" id="1_u0an2"]
+
+[node name="BoostArea2D" type="Area2D" unique_id=782802827]
+script = ExtResource("1_u0an2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

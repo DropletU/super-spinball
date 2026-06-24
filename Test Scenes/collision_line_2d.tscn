@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dvmob3vqkar22"]
+
+[ext_resource type="Script" uid="uid://bhx27pgatealw" path="res://Scripts/collision_line_2d.gd" id="1_8uw82"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8uw82"]
+
+[sub_resource type="Curve2D" id="Curve2D_6saek"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1076, 449, 0, 0, 0, 0, 1115, 75, 0, 0, 0, 0, 926, 75, 0, 0, 0, 0, 1016, 461, 0, 0, 0, 0, 949, 579, 0, 0, 0, 0, 849, 392, 0, 0, 0, 0, 746, 470, 0, 0, 0, 0, 855, 270, 0, 0, 0, 0, 753, 240, 0, 0, 0, 0, 684, 376, 0, 0, 0, 0, 611, 193, 0, 0, 0, 0, 803, 155, 0, 0, 0, 0, 688, 79, 0, 0, 0, 0, 524, 42, 0, 0, 0, 0, 659, 641, 0, 0, 0, 0, 390, 45, 0, 0, 0, 0, 141, 128, 0, 0, 0, 0, 290, 309, 0, 0, 0, 0, 296, 489, 0, 0, 0, 0, 501, 449)
+}
+point_count = 20
+
+[node name="CollisionLine2D" type="StaticBody2D" unique_id=980391011 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_8uw82")
+script = ExtResource("1_8uw82")
+path = NodePath("Path2D")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1872782786]
+curve = SubResource("Curve2D_6saek")

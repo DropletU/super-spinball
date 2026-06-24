@@ -7,9 +7,8 @@ friction = 0.0
 
 [sub_resource type="CurveTexture" id="CurveTexture_2r0jt"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_riqys"]
-radius = 13.0
-height = 86.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8gbba"]
+size = Vector2(26, 86)
 
 [node name="Slingshot2D" type="AnimatableBody2D" unique_id=703248818]
 physics_material_override = SubResource("PhysicsMaterial_bhunq")
@@ -21,9 +20,10 @@ scale = Vector2(0.1015625, 86)
 texture = SubResource("CurveTexture_2r0jt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1371842402]
-shape = SubResource("CapsuleShape2D_riqys")
+shape = SubResource("RectangleShape2D_8gbba")
 
 [node name="CenterMarker" type="Marker2D" parent="." unique_id=1501001714]
+gizmo_extents = 9.0
 
 [node name="ClockwiseEndMarker" type="Marker2D" parent="." unique_id=98109359]
 position = Vector2(0, -68)

@@ -49,9 +49,10 @@ func _on_body_entered(body: Node):
 			"Normal":
 				body.full_reset()
 			"Bouncy":
-				body.set_bounce(1.0)
+				print("ahoi me matey")
+				body.set_bounce(0.3)
 			"Fast":
-				body.set_friction(0.3)
+				body.set_friction(0.0)
 			"Flipped Gravity":
 				body.flip_gravity()
 	

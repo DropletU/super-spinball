@@ -15,6 +15,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		get_tree().current_scene.add_child(instance)
 	
 
-func _button_smashed(speed: float, strength):
+func _button_smashed(_speed: float, _strength):
 	pass
 	
