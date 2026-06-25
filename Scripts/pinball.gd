@@ -50,7 +50,7 @@ func bouncer_bounce(multiplier:float, direction: Vector2):
 
 func boost_to(speed: float, direction: Vector2):
 	linear_velocity=speed*direction
-	angular_velocity*=speed/100.0
+	angular_velocity*=3
 	
 
 func _on_body_entered(body: Node):
