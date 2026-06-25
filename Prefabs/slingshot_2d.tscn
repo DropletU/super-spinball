@@ -8,15 +8,15 @@ friction = 0.0
 [sub_resource type="CurveTexture" id="CurveTexture_2r0jt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8gbba"]
-size = Vector2(26, 86)
+size = Vector2(11, 54)
 
 [node name="Slingshot2D" type="AnimatableBody2D" unique_id=703248818]
 physics_material_override = SubResource("PhysicsMaterial_bhunq")
 script = ExtResource("1_udj8y")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=790743155]
-position = Vector2(-2.842171e-14, 0)
-scale = Vector2(0.1015625, 86)
+position = Vector2(-2.9802322e-08, 4.7683716e-07)
+scale = Vector2(0.04296875, 54)
 texture = SubResource("CurveTexture_2r0jt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1371842402]

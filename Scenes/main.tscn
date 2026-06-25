@@ -1,75 +1,47 @@
 [gd_scene format=3 uid="uid://d3h5cmbl1f6n8"]
 
-[ext_resource type="Script" uid="uid://c5egcyasojqn5" path="res://Class Scripts/particle_area_2d.gd" id="2_8gbba"]
-[ext_resource type="PackedScene" uid="uid://cw6i188fx1hfo" path="res://Prefabs/slingshot_2d.tscn" id="3_8gbba"]
-[ext_resource type="Material" uid="uid://c44dh47t4sypx" path="res://Resources/ParticleMaterials/base_background_particles.tres" id="3_jjvhh"]
-[ext_resource type="PackedScene" uid="uid://d33r0ffjin6jb" path="res://Prefabs/boost_area_2d.tscn" id="4_jjvhh"]
-[ext_resource type="Script" uid="uid://1e54lwfvx86h" path="res://Class Scripts/pinball_path_2d.gd" id="5_kry3j"]
-[ext_resource type="Script" uid="uid://bhx27pgatealw" path="res://Class Scripts/collision_line_2d.gd" id="6_21xkr"]
+[ext_resource type="Script" uid="uid://dkydfh57bc7dk" path="res://Scripts/world_boundary_2d.gd" id="1_hptm8"]
+[ext_resource type="PackedScene" uid="uid://d03t1wadbqpnl" path="res://Scenes/pinball.tscn" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="7_ynf5e"]
+[ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="8_hptm8"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="9_d1ilt"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
-size = Vector2(1152, 648)
+[sub_resource type="Resource" id="Resource_jjvhh"]
+script = ExtResource("9_d1ilt")
 
-[sub_resource type="Curve2D" id="Curve2D_21xkr"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 467, 219, 0, 0, 0, 0, 482, 188, 0, 0, 0, 0, 518.52893, 168.47302, 0, 0, 0, 0, 572.5491, 162.26381, 0, 0, 0, 0, 619.73914, 170.95671, 0, 0, 0, 0, 658.8571, 199.51909, 0, 0, 0, 0, 671.8965, 234.91159, 0, 0, 0, 0, 673, 282)
-}
-point_count = 8
-
-[sub_resource type="Curve2D" id="Curve2D_6bp64"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 139, 133, 0, 0, 0, 0, 142, 200, 0, 0, 0, 0, 149.23297, 308.31357, 0, 0, 0, 0, 177.23651, 382.079, 0, 0, 0, 0, 201, 413, 0, 0, 0, 0, 239.39072, 440.13513, 0, 0, 0, 0, 287, 466)
-}
-point_count = 7
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_riqys"]
 
 [node name="Main" type="Node2D" unique_id=973062566]
 
-[node name="ParticleArea2D" type="Area2D" parent="." unique_id=2086312616]
-position = Vector2(576, 324)
-script = ExtResource("2_8gbba")
-particle_material = ExtResource("3_jjvhh")
-metadata/_custom_type_script = "uid://c5egcyasojqn5"
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1497147813]
+physics_interpolation_mode = 1
+top_level = true
+position = Vector2(-7.6293945e-06, -1.5258789e-05)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ParticleArea2D" unique_id=666448425]
-visible = false
-shape = SubResource("RectangleShape2D_bhunq")
+[node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=151148329]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("7_ynf5e")
 
-[node name="Slingshot2D" parent="." unique_id=703248818 instance=ExtResource("3_8gbba")]
-position = Vector2(295, 470)
-rotation = -1.1222467
-rotate_direction = 2
+[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=1061458726 node_paths=PackedStringArray("follow_target")]
+top_level = true
+position = Vector2(-7.6293945e-06, -1.5258789e-05)
+script = ExtResource("8_hptm8")
+follow_mode = 5
+follow_target = NodePath("../Pinball")
+tween_resource = SubResource("Resource_jjvhh")
+tween_on_load = false
+follow_damping = true
+follow_damping_value = Vector2(0.25, 0.25)
+dead_zone_width = 0.25
+dead_zone_height = 0.25
 
-[node name="BoostArea2D" parent="." unique_id=782802827 node_paths=PackedStringArray("boost_to_position") instance=ExtResource("4_jjvhh")]
-position = Vector2(419, 287)
-boost_to_position = NodePath("Marker2D")
+[node name="WorldBoundaryArea" type="Area2D" parent="." unique_id=566157936]
+position = Vector2(0, 2951)
+script = ExtResource("1_hptm8")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BoostArea2D" unique_id=530564492]
-polygon = PackedVector2Array(-36, -26, 62, 26, 46, -64)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBoundaryArea" unique_id=1087653395]
+shape = SubResource("WorldBoundaryShape2D_riqys")
 
-[node name="Marker2D" type="Marker2D" parent="BoostArea2D" unique_id=1458639266]
-position = Vector2(53, -82)
-
-[node name="PinballPath2D" type="Path2D" parent="." unique_id=857571892 node_paths=PackedStringArray("custom_right_start", "custom_left_start")]
-curve = SubResource("Curve2D_21xkr")
-script = ExtResource("5_kry3j")
-path_width = 50.0
-line_sizes = 7.0
-custom_fill_start = true
-custom_right_start = NodePath("RightStart")
-custom_left_start = NodePath("LeftStart")
-metadata/_custom_type_script = "uid://1e54lwfvx86h"
-
-[node name="LeftStart" type="Marker2D" parent="PinballPath2D" unique_id=852339589]
-position = Vector2(384, 261)
-
-[node name="RightStart" type="Marker2D" parent="PinballPath2D" unique_id=36442912]
-position = Vector2(483, 316)
-
-[node name="CollisionLine2D" type="StaticBody2D" parent="." unique_id=1637698157 node_paths=PackedStringArray("path")]
-script = ExtResource("6_21xkr")
-path = NodePath("Path2D")
-path_width = 25.0
-metadata/_custom_type_script = "uid://bhx27pgatealw"
-
-[node name="Path2D" type="Path2D" parent="CollisionLine2D" unique_id=38872572]
-curve = SubResource("Curve2D_6bp64")
+[node name="Pinball" parent="." unique_id=905561254 instance=ExtResource("5_kry3j")]
+position = Vector2(-7.6293945e-06, -1.5258789e-05)

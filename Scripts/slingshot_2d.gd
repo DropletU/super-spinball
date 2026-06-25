@@ -27,7 +27,7 @@ func start_slingshot():
 	if rotate_tween and rotate_tween.is_running():
 		rotate_tween.kill()
 	rotate_tween = create_tween()
-	rotate_tween.tween_method(_apply_rotation, current_angle, rotate_to, 0.1)
+	rotate_tween.tween_method(_apply_rotation, current_angle, rotate_to, 0.05)
 	
 
 func end_slingshot():
@@ -57,7 +57,7 @@ func set_rotate_dir(rotate_dir):
 
 func set_offset_from_rotation(rot: int):
 	for child in get_children():
-		child.position.y=-34*rot
+		child.position.y=-18*rot
 	slingshot_rotation=60.0*rot
 	
 

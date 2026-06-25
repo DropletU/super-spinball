@@ -5,7 +5,7 @@ class_name CollisionLine2D
 ## The path that the polygon will follow. 
 @export var path: Path2D
 ## The width of each line in the polygon. 
-@export var path_width: float = 5.0
+@export var path_width: float = 7.0
 
 @onready var collision_polygon: CollisionPolygon2D
 @onready var shape_polygon: Polygon2D

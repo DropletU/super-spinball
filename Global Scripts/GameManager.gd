@@ -13,6 +13,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		var instance: = pinball.instantiate()
 		instance.position = get_tree().current_scene.get_global_mouse_position()
 		get_tree().current_scene.add_child(instance)
+		get_tree().current_scene.get_node("PhantomCamera2D").follow_target = instance
 	
 
 func _button_smashed(_speed: float, _strength):
