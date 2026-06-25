@@ -1,7 +1,15 @@
 extends Area2D
 
+class_name BoostArea2D
+
 @export var boost_to_position: Marker2D
 
+func _ready() -> void:
+	for child in get_children():
+		if is_instance_of(child, CollisionShape2D) or is_instance_of(child, CollisionPolygon2D):
+			body_entered.connect(_on_body_entered)
+			break
+	
 
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("Pinball"):
@@ -17,6 +25,5 @@ func _on_body_entered(body: Node2D) -> void:
 	
 	if boost_to_position:
 		boost_direction = (boost_to_position.global_position-body.global_position).normalized()
-	if body.linear_velocity.length()<700.0:
-		body.boost_to(700.0, boost_direction)
+	body.boost_to(700.0, boost_direction)
 	

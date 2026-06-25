@@ -4,14 +4,23 @@
 [ext_resource type="PackedScene" uid="uid://cw6i188fx1hfo" path="res://Prefabs/slingshot_2d.tscn" id="3_8gbba"]
 [ext_resource type="Material" uid="uid://c44dh47t4sypx" path="res://Resources/ParticleMaterials/base_background_particles.tres" id="3_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://d33r0ffjin6jb" path="res://Prefabs/boost_area_2d.tscn" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://1e54lwfvx86h" path="res://Class Scripts/pinball_path_2d.gd" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://bhx27pgatealw" path="res://Class Scripts/collision_line_2d.gd" id="6_21xkr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
 size = Vector2(1152, 648)
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8gbba"]
+[sub_resource type="Curve2D" id="Curve2D_21xkr"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 467, 219, 0, 0, 0, 0, 482, 188, 0, 0, 0, 0, 518.52893, 168.47302, 0, 0, 0, 0, 572.5491, 162.26381, 0, 0, 0, 0, 619.73914, 170.95671, 0, 0, 0, 0, 658.8571, 199.51909, 0, 0, 0, 0, 671.8965, 234.91159, 0, 0, 0, 0, 673, 282)
+}
+point_count = 8
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
-size = Vector2(97, 62)
+[sub_resource type="Curve2D" id="Curve2D_6bp64"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 139, 133, 0, 0, 0, 0, 142, 200, 0, 0, 0, 0, 149.23297, 308.31357, 0, 0, 0, 0, 177.23651, 382.079, 0, 0, 0, 0, 201, 413, 0, 0, 0, 0, 239.39072, 440.13513, 0, 0, 0, 0, 287, 466)
+}
+point_count = 7
 
 [node name="Main" type="Node2D" unique_id=973062566]
 
@@ -25,21 +34,6 @@ metadata/_custom_type_script = "uid://c5egcyasojqn5"
 visible = false
 shape = SubResource("RectangleShape2D_bhunq")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1848644423]
-physics_material_override = SubResource("PhysicsMaterial_8gbba")
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1512416301]
-position = Vector2(121, 134)
-polygon = PackedVector2Array(-64, -83, -64, 373, 23, 358, 163, 348, 169, 319, 11.485992, 196.86856, -37, -83)
-
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=591555464]
-position = Vector2(64.100006, 0.6000061)
-polygon = PackedVector2Array(301.9, 330.4, 319.9, 290.4, 348.9, 250.4, 377.9, 213.4, 424.9, 185.4, 472.9, 172.4, 523.9, 168.4, 592.9, 178.4, 639.9, 212.4, 661.9, 254.4, 666.9, 295.4, 669.9, 336.4, 715, 342, 714, 227, 674, 153, 589, 114, 456, 110, 334, 177, 299, 263, 280.9, 331.4)
-
-[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2045823027]
-position = Vector2(65, 13)
-polygon = PackedVector2Array(383.9, 332.4, 639.9, 336.4, 636, 305, 629, 266, 612, 239, 579, 212, 528, 200, 469.9, 203.4, 427.9, 225.4, 399.9, 249.4, 383.9, 291.4)
-
 [node name="Slingshot2D" parent="." unique_id=703248818 instance=ExtResource("3_8gbba")]
 position = Vector2(295, 470)
 rotation = -1.1222467
@@ -49,8 +43,33 @@ rotate_direction = 2
 position = Vector2(419, 287)
 boost_to_position = NodePath("Marker2D")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BoostArea2D" unique_id=1768521327]
-shape = SubResource("RectangleShape2D_riqys")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BoostArea2D" unique_id=530564492]
+polygon = PackedVector2Array(-36, -26, 62, 26, 46, -64)
 
 [node name="Marker2D" type="Marker2D" parent="BoostArea2D" unique_id=1458639266]
-position = Vector2(27, -37)
+position = Vector2(53, -82)
+
+[node name="PinballPath2D" type="Path2D" parent="." unique_id=857571892 node_paths=PackedStringArray("custom_right_start", "custom_left_start")]
+curve = SubResource("Curve2D_21xkr")
+script = ExtResource("5_kry3j")
+path_width = 50.0
+line_sizes = 7.0
+custom_fill_start = true
+custom_right_start = NodePath("RightStart")
+custom_left_start = NodePath("LeftStart")
+metadata/_custom_type_script = "uid://1e54lwfvx86h"
+
+[node name="LeftStart" type="Marker2D" parent="PinballPath2D" unique_id=852339589]
+position = Vector2(384, 261)
+
+[node name="RightStart" type="Marker2D" parent="PinballPath2D" unique_id=36442912]
+position = Vector2(483, 316)
+
+[node name="CollisionLine2D" type="StaticBody2D" parent="." unique_id=1637698157 node_paths=PackedStringArray("path")]
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+path_width = 25.0
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="CollisionLine2D" unique_id=38872572]
+curve = SubResource("Curve2D_6bp64")
