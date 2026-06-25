@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b3i41fkaajigp"]
+
+[ext_resource type="Script" uid="uid://1e54lwfvx86h" path="res://Class Scripts/pinball_path_2d.gd" id="1_72uds"]
+
+[sub_resource type="Curve2D" id="Curve2D_72uds"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 235, 182, 0, 0, 0, 0, 387, 75, 0, 0, 0, 0, 550, 273, 0, 0, 0, 0, 579, 135, 0, 0, 0, 0, 684, 201, 0, 0, 0, 0, 766, 103)
+}
+point_count = 6
+
+[node name="PinballPath2D" type="Path2D" unique_id=1041941487 node_paths=PackedStringArray("custom_right_start", "custom_left_start")]
+curve = SubResource("Curve2D_72uds")
+script = ExtResource("1_72uds")
+custom_fill_start = true
+custom_right_start = NodePath("Marker2D")
+custom_left_start = NodePath("Marker2D2")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1067543431]
+position = Vector2(199, 347)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=2071137822]
+position = Vector2(102, 99)
