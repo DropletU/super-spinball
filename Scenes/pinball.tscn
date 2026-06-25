@@ -7,6 +7,7 @@
 bounce = 0.1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 6.5
 
 [node name="Pinball" type="RigidBody2D" unique_id=905561254 groups=["Pinball"]]
 rotation = -0.0018750186
@@ -21,6 +22,6 @@ shape = SubResource("CircleShape2D_bhunq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=503732936]
 texture_filter = 1
-position = Vector2(2.9802322e-08, 2.9802322e-08)
-scale = Vector2(0.31250003, 0.31250003)
+position = Vector2(9.313226e-10, -9.313226e-10)
+scale = Vector2(0.19990955, 0.19992839)
 texture = ExtResource("1_3qe37")
