@@ -1,17 +1,22 @@
 extends StaticBody2D
 
 class_name CollisionLine2D
-
+@export_group("Path", "path_")
+## The path that the polygon will follow. 
 @export var path: Path2D
-@export_range(0.05, 10.0, 0.05) var path_width: float = 5.0
+## The width of each line in the polygon. 
+@export var path_width: float = 5.0
 
 @onready var collision_polygon: CollisionPolygon2D
+@onready var shape_polygon: Polygon2D
+@export_group("Polygon", "polygon_")
+## The color of the polygon. 
+@export var polygon_color: Color = Color.WHITE
 
 
 func _ready() -> void:
 	if not path:
 		return
-	
 	var path_points: PackedVector2Array
 	for i in path.curve.point_count:
 		path_points.append(path.curve.get_point_position(i))
@@ -21,8 +26,12 @@ func _ready() -> void:
 	if collision_polygon:
 		collision_polygon.queue_free()
 	collision_polygon = CollisionPolygon2D.new()
+	shape_polygon = Polygon2D.new()
 	collision_polygon.polygon=polygon_points
-	get_tree().current_scene.add_child(collision_polygon)
+	shape_polygon.polygon=polygon_points
+	shape_polygon.color=polygon_color
+	self.add_child(collision_polygon)
+	self.add_child(shape_polygon)
 	
 
 func get_polygon_points(path_points: PackedVector2Array, offset: float) -> PackedVector2Array:
@@ -56,12 +65,7 @@ func cleaned_up_lines_shape(dirty_line: PackedVector2Array) -> PackedVector2Arra
 	var cleaned_up_line: PackedVector2Array
 	var last_intersected:=false
 	
-	for i in dirty_line.size():
-		if i % 2 != 0:
-			continue
-		if dirty_line.size()-1<=i:
-			break
-		lines_array.append([dirty_line[i], dirty_line[i+1]])
+	lines_array=get_lines_array(dirty_line)
 	
 	for i in lines_array.size():
 		var line:=lines_array[i] 
@@ -75,7 +79,6 @@ func cleaned_up_lines_shape(dirty_line: PackedVector2Array) -> PackedVector2Arra
 		var next_line:=lines_array[i+1]
 		var intersecting_point = Geometry2D.segment_intersects_segment(line[0], 
 										   line[1], next_line[0], next_line[1])
-		
 		
 		if intersecting_point: # Adds intersecting point rather than end point
 			cleaned_up_line.append(intersecting_point)
@@ -95,4 +98,15 @@ func get_line_points(start_point: Vector2, end_point: Vector2, offset: float) ->
 	line_points.append(end_point+offset_dir*offset)
 	
 	return line_points
+	
+
+func get_lines_array(full_line: PackedVector2Array):
+	var lines_array: Array[PackedVector2Array]
+	for i in full_line.size():
+		if i % 2 != 0:
+			continue
+		if full_line.size()-1<=i:
+			break
+		lines_array.append([full_line[i], full_line[i+1]])
+	return lines_array
 	
