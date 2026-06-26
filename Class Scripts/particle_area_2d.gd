@@ -22,6 +22,7 @@ var collider: CollisionShape2D
 				area_type = "Flipped Gravity"
 				color_chosen = Color.PINK
 var color_chosen: Color = Color.GRAY
+@export var amount: int = 8
 
 @onready var gpu_particles:=GPUParticles2D.new()
 
@@ -30,12 +31,18 @@ func _ready() -> void:
 		if is_instance_of(child, CollisionShape2D):
 			collider=child
 	
-	particle_material.color=color_chosen
+	var collider_size = collider.shape.size
+	
+	gpu_particles.process_material=particle_material.duplicate()
 	if collider: # Set particle spawn area to collider size
-		particle_material.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX
-		particle_material.emission_box_extents = Vector3(collider.shape.size.x/2.0, collider.shape.size.y/2.0, 0.0)
-	gpu_particles.process_material=particle_material
+		gpu_particles.process_material.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX
+		gpu_particles.process_material.emission_box_extents = Vector3(collider_size.x/2.0, collider_size.y/2.0, 0.0)
+	gpu_particles.process_material.color=color_chosen
 	gpu_particles.emitting=true
+	gpu_particles.amount = amount
+	gpu_particles.visibility_rect = Rect2(-collider_size/2.0, collider_size)
+	gpu_particles.z_index=-1
+	
 	add_child(gpu_particles)
 	
 	body_entered.connect(_on_body_entered)
@@ -48,13 +55,16 @@ func _on_body_entered(body: Node):
 		match area_type:
 			"Normal":
 				body.full_reset()
+				GameManager.tween_background_color(Color(0.179, 0.172, 0.163, 1.0))
 			"Bouncy":
-				print("ahoi me matey")
 				body.set_bounce(0.3)
+				GameManager.tween_background_color(Color(0.0, 0.352, 0.0, 1.0))
 			"Fast":
-				body.set_friction(0.0)
+				body.set_friction(0.4)
+				GameManager.tween_background_color(Color(0.0, 0.548, 0.548, 1.0))
 			"Flipped Gravity":
 				body.flip_gravity()
+				GameManager.tween_background_color(Color(0.59, 0.0, 0.59, 1.0))
 	
 
 func _on_body_exited(body: Node):

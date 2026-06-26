@@ -1,7 +1,6 @@
 [gd_resource type="ParticleProcessMaterial" format=3 uid="uid://c44dh47t4sypx"]
 
 [resource]
-resource_local_to_scene = true
 lifetime_randomness = 0.15
 particle_flag_disable_z = true
 emission_shape = 3

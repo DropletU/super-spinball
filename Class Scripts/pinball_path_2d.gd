@@ -8,7 +8,7 @@ class_name PinballPath2D
 @onready var left_line: = CollisionLine2D.new()
 
 @export var path_width:=25.0
-@export var line_sizes:=5.0
+@export var line_sizes:=7.0
 @export_group("Color", "color_")
 @export var color_lines: = Color.WHITE
 @export var color_background: = Color.GRAY
@@ -36,6 +36,7 @@ func _ready() -> void:
 	var left_path: Path2D = get_full_offset_line(path_points, -path_width/2.0, "left")
 	var right_points: = right_path.curve.point_count
 	var left_points: = left_path.curve.point_count
+	
 	
 	var background_polygon_points: PackedVector2Array
 	var background_polygon: = Polygon2D.new()

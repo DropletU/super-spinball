@@ -8,10 +8,13 @@ var base_restitution: float
 var base_friction: float
 
 func _ready() -> void:
+	continuous_cd = CCD_MODE_CAST_SHAPE
 	body_entered.connect(_on_body_entered)
 	base_restitution=physics_material_override.bounce
 	base_friction=physics_material_override.friction
-	
+	#$"../Slingshot2D3".queue_free()
+	#await get_tree().create_timer(1.0).timeout
+	#$"../Slingshot2D3".activator_key
 
 func set_bounce(value:float):
 	physics_material_override.bounce=value

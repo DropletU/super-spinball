@@ -20,10 +20,13 @@ func _on_body_entered(body: Node2D) -> void:
 	var boost_direction: = Vector2.UP
 	var movement_direction: Vector2 = body.linear_velocity.normalized()
 	
+	if boost_to_position:
+		boost_direction = (boost_to_position.global_position-global_position).normalized()
+	
 	if movement_direction.dot(boost_direction) < 0:
 		return
 	
 	if boost_to_position:
 		boost_direction = (boost_to_position.global_position-body.global_position).normalized()
-	body.boost_to(700.0, boost_direction)
+	body.boost_to(1400, boost_direction)
 	

@@ -1,47 +1,987 @@
 [gd_scene format=3 uid="uid://d3h5cmbl1f6n8"]
 
 [ext_resource type="Script" uid="uid://dkydfh57bc7dk" path="res://Scripts/world_boundary_2d.gd" id="1_hptm8"]
+[ext_resource type="Script" uid="uid://c5egcyasojqn5" path="res://Class Scripts/particle_area_2d.gd" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://cw6i188fx1hfo" path="res://Prefabs/slingshot_2d.tscn" id="3_8gbba"]
+[ext_resource type="Material" uid="uid://c44dh47t4sypx" path="res://Resources/ParticleMaterials/base_background_particles.tres" id="3_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://d03t1wadbqpnl" path="res://Scenes/pinball.tscn" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://bhx27pgatealw" path="res://Class Scripts/collision_line_2d.gd" id="6_21xkr"]
+[ext_resource type="Script" uid="uid://1e54lwfvx86h" path="res://Class Scripts/pinball_path_2d.gd" id="7_6bp64"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="7_ynf5e"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="8_hptm8"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="9_d1ilt"]
+[ext_resource type="PackedScene" uid="uid://33dkc1hpfkw6" path="res://Prefabs/smash_button_2d.tscn" id="11_d1ilt"]
+[ext_resource type="PackedScene" uid="uid://sciwlbgughb7" path="res://Prefabs/bouncer.tscn" id="12_6iyac"]
+[ext_resource type="Script" uid="uid://bb1fjrf0tomer" path="res://Class Scripts/boost_area_2d.gd" id="13_fdnlq"]
 
 [sub_resource type="Resource" id="Resource_jjvhh"]
 script = ExtResource("9_d1ilt")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_riqys"]
+distance = -3039.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(2072, 1097)
+
+[sub_resource type="Curve2D" id="Curve2D_344ge"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1, -111, 0, 0, 0, 0, -1, 258, 0, 0, 0, 0, 18.65355, 454.51544, 0, 0, 0, 0, 81.973206, 695.26337, 0, 0, 0, 0, 199.57385, 917.9256, 0, 0, 0, 0, 480.16968, 1200.8794, 0, 0, 0, 0, 904.60034, 1373.0095, 0, 0, 0, 0, 1131, 1423)
+}
+point_count = 8
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bhunq"]
+friction = 0.0
+bounce = 0.5
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hptm8"]
+friction = 0.0
+
+[sub_resource type="Curve2D" id="Curve2D_ynf5e"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -851, -807, 0, 0, 0, 0, -849.2726, -458.81818, 0, 0, 0, 0, -321, -340)
+}
+point_count = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(1395.25, 4095)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1esiv"]
+size = Vector2(775, 172)
+
+[sub_resource type="Curve2D" id="Curve2D_u50mg"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 3595, 23, 0, 0, 0, 0, 3855, 52, 0, 0, 0, 0, 3724, 116, 0, 0, 0, 0, 3652, 220, 0, 0, 0, 0, 3593, 375)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_cbgmd"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 4368, 23, 0, 0, 0, 0, 4084, 52, 0, 0, 0, 0, 4232, 116, 0, 0, 0, 0, 4316, 220, 0, 0, 0, 0, 4369, 375)
+}
+point_count = 5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qr0ht"]
+size = Vector2(1314.5, 2253.5)
+
+[sub_resource type="Curve2D" id="Curve2D_fdnlq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 257, 920, 0, 0, 0, 0, 252, 966, 0, 0, 0, 0, 231, 1011, 0, 0, 0, 0, 196, 1051, 0, 0, 0, 0, 160, 1069)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_jkdf5"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 156, 1494, 0, 0, 0, 0, 77, 1183)
+}
+point_count = 2
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_riqys"]
+friction = 0.5
+bounce = 0.2
+
+[sub_resource type="Curve2D" id="Curve2D_wsu2k"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 1637, 0, 0, 0, 0, 27, 1697, 0, 0, 0, 0, 59, 1742, 0, 0, 0, 0, 102, 1768)
+}
+point_count = 4
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h1bgf"]
+bounce = 0.3
+
+[sub_resource type="Curve2D" id="Curve2D_k12tt"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1, 1096, 0, 0, 0, 0, 41, 977, 0, 0, 0, 0, -3, 977)
+}
+point_count = 3
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wsu2k"]
+bounce = 0.15
+
+[sub_resource type="Curve2D" id="Curve2D_hptm8"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 405, 0, 0, 0, 0, 4, 1916, 0, 0, 0, 0, 1198, 3539)
+}
+point_count = 3
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jkdf5"]
+bounce = 0.15
+
+[sub_resource type="Curve2D" id="Curve2D_d1ilt"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 3594, -9, 0, 0, 0, 0, 3594, 700, 0, 0, 0, 0, 1009, 652, 0, 0, 0, 0, 1053, 1287)
+}
+point_count = 4
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_k12tt"]
+bounce = 0.15
+
+[sub_resource type="Curve2D" id="Curve2D_6iyac"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 3790, 3760, 0, 0, 0, 0, 4360, 2906, 0, 0, 0, 0, 4368, 0)
+}
+point_count = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6f8o3"]
+size = Vector2(651.5, 1011)
+
+[sub_resource type="Curve2D" id="Curve2D_h1bgf"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1250, 982, 0, 0, 0, 0, 1282, 822, 0, 0, 0, 0, 1352, 798, 0, 0, 0, 0, 1426, 794, 0, 0, 0, 0, 1561, 805)
+}
+point_count = 5
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fdnlq"]
+bounce = 0.3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2r0jt"]
+size = Vector2(1134, 570.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvofd"]
+size = Vector2(220.1117, 409.19586)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyycw"]
+size = Vector2(537.7743, 177.17804)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6f8o3"]
+friction = 0.0
+bounce = 0.2
+absorbent = true
+
+[sub_resource type="Curve2D" id="Curve2D_b3802"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2008, 1219, 0, 0, 0, 0, 1989, 1224, 0, 0, 0, 0, 2137, 1606)
+}
+point_count = 3
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sn0t7"]
+friction = 0.0
+absorbent = true
+
+[sub_resource type="Curve2D" id="Curve2D_fevyy"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 3066, 1227, 0, 0, 0, 0, 2942, 1574)
+}
+point_count = 2
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_b3802"]
+bounce = 0.2
+absorbent = true
+
+[sub_resource type="Curve2D" id="Curve2D_hibaj"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2163, 1673, 0, 0, 0, 0, 2264.4126, 1885.0017, 0, 0, 0, 0, 2349, 2001, 0, 0, 0, 0, 2433, 2027)
+}
+point_count = 4
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fevyy"]
+bounce = 0.2
+absorbent = true
+
+[sub_resource type="Curve2D" id="Curve2D_pdsj5"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2766, 1781, 0, 0, 0, 0, 2688.9995, 1955.9397, 0, 0, 0, 0, 2621, 2012, 0, 0, 0, 0, 2555, 2027)
+}
+point_count = 4
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qr0ht"]
+friction = 0.0
+bounce = 0.5
+absorbent = true
+
+[sub_resource type="Curve2D" id="Curve2D_ee4r6"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2202, 1457, 0, 0, 0, 0, 2721, 1579)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c0dwe"]
+size = Vector2(267.7799, 105.9426)
+
+[sub_resource type="Curve2D" id="Curve2D_gt3je"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2445, 1515, 0, 0, 0, 0, 2523, 1580, 0, 0, 0, 0, 2554, 1543)
+}
+point_count = 3
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hibaj"]
+bounce = 0.2
+absorbent = true
+
+[sub_resource type="Curve2D" id="Curve2D_3pmx8"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2491, 1853, 0, 0, 0, 0, 2512, 1653)
+}
+point_count = 2
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_u50mg"]
+bounce = 0.2
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sn0t7"]
+size = Vector2(36, 63)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1esiv"]
+friction = 0.3
+bounce = 0.4
+
+[sub_resource type="Curve2D" id="Curve2D_1w6v2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2588.5625, 1407.9747, 0, 0, 0, 0, 2648.625, 1263.1709, 0, 0, 0, 0, 2768.838, 1302.6628, 0, 0, 0, 0, 2713.5313, 1442.6582)
+}
+point_count = 4
+
+[sub_resource type="Curve2D" id="Curve2D_ueoa1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2838, 1446, 0, 0, 0, 0, 2859, 1351, 0, 0, 0, 0, 2905, 1274, 0, 0, 0, 0, 2906, 1119)
+}
+point_count = 4
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6vcvc"]
+bounce = 0.25
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78ykq"]
+size = Vector2(30.955444, 45.844482)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x5kjr"]
+size = Vector2(30.387573, 44.15445)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkt6e"]
+size = Vector2(1461, 681)
+
+[sub_resource type="Curve2D" id="Curve2D_6vcvc"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2727, 957, 0, 0, 0, 0, 2914.1042, 1033.2523, 0, 0, 0, 0, 3094, 985)
+}
+point_count = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5whnb"]
+size = Vector2(296, 218)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pxpx2"]
+size = Vector2(964, 329)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2r0jt"]
+bounce = 0.5
+
+[sub_resource type="Curve2D" id="Curve2D_7k868"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2113, 1576, 0, 0, 0, 0, 1908, 1731)
+}
+point_count = 2
 
 [node name="Main" type="Node2D" unique_id=973062566]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1497147813]
-physics_interpolation_mode = 1
+[node name="Pinball" parent="." unique_id=905561254 instance=ExtResource("5_kry3j")]
 top_level = true
-position = Vector2(-7.6293945e-06, -1.5258789e-05)
+position = Vector2(-716, -451.00006)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1497147813]
+top_level = true
+position = Vector2(-716, -451.00006)
+ignore_rotation = false
+limit_left = -1300
+editor_draw_limits = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=151148329]
 process_priority = 300
 process_physics_priority = 300
 script = ExtResource("7_ynf5e")
 
-[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=1061458726 node_paths=PackedStringArray("follow_target")]
+[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=1061458726]
 top_level = true
-position = Vector2(-7.6293945e-06, -1.5258789e-05)
+position = Vector2(-716, -451.00006)
 script = ExtResource("8_hptm8")
 follow_mode = 5
-follow_target = NodePath("../Pinball")
 tween_resource = SubResource("Resource_jjvhh")
 tween_on_load = false
 follow_damping = true
-follow_damping_value = Vector2(0.25, 0.25)
-dead_zone_width = 0.25
-dead_zone_height = 0.25
+dead_zone_width = 0.1
+dead_zone_height = 0.1
+draw_limits = true
+limit_left = -1300
 
 [node name="WorldBoundaryArea" type="Area2D" parent="." unique_id=566157936]
 position = Vector2(0, 2951)
 script = ExtResource("1_hptm8")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBoundaryArea" unique_id=1087653395]
+[node name="Boundary" type="CollisionShape2D" parent="WorldBoundaryArea" unique_id=1087653395]
 shape = SubResource("WorldBoundaryShape2D_riqys")
 
-[node name="Pinball" parent="." unique_id=905561254 instance=ExtResource("5_kry3j")]
-position = Vector2(-7.6293945e-06, -1.5258789e-05)
+[node name="ReversedBoundary" type="CollisionPolygon2D" parent="WorldBoundaryArea" unique_id=1196091137]
+position = Vector2(7818, -3397)
+polygon = PackedVector2Array(-3437, 238, -4231, 250, -4237, 1134, -6829, 1086, -6785, 1731, -7186, 1575, -7569, 1265, -7785, 658, -7795, 236, -7198, -114, -2264, 18, -2294, 4037, -3419, 3978)
+
+[node name="StartArea" type="Node" parent="." unique_id=1321617950]
+
+[node name="ParticleArea2D" type="Area2D" parent="StartArea" unique_id=2041694629]
+position = Vector2(-30, -526)
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+amount = 25
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartArea/ParticleArea2D" unique_id=1297684510]
+shape = SubResource("RectangleShape2D_bhunq")
+debug_color = Color(0.65191734, 0.5192825, 1.92523e-07, 0.41960785)
+
+[node name="PinballPath2D" type="Path2D" parent="StartArea" unique_id=1376791924 node_paths=PackedStringArray("custom_right_start", "custom_left_start")]
+position = Vector2(1, -95)
+curve = SubResource("Curve2D_344ge")
+script = ExtResource("7_6bp64")
+physics_material_override = SubResource("PhysicsMaterial_bhunq")
+path_width = 40.0
+color_lines = Color(0, 0, 0, 1)
+color_background = Color(0.42365035, 0.4236507, 0.42365062, 1)
+custom_fill_start = true
+custom_right_start = NodePath("RightStart")
+custom_left_start = NodePath("LeftStart")
+metadata/_custom_type_script = "uid://1e54lwfvx86h"
+
+[node name="RightStart" type="Marker2D" parent="StartArea/PinballPath2D" unique_id=1792268938]
+position = Vector2(-269, -230)
+
+[node name="LeftStart" type="Marker2D" parent="StartArea/PinballPath2D" unique_id=86276763]
+position = Vector2(970, -742)
+
+[node name="Slingshot2D" parent="StartArea" unique_id=703248818 instance=ExtResource("3_8gbba")]
+position = Vector2(1130, 1349.9999)
+rotation = -1.3700835
+rotate_direction = 2
+
+[node name="Slingshot2D2" parent="StartArea" unique_id=1343236373 instance=ExtResource("3_8gbba")]
+position = Vector2(-313.00003, -336)
+rotation = -1.3351768
+rotate_direction = 2
+
+[node name="CollisionLine2D" type="StaticBody2D" parent="StartArea" unique_id=2029197672 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_hptm8")
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="StartArea/CollisionLine2D" unique_id=1572999786]
+curve = SubResource("Curve2D_ynf5e")
+
+[node name="Bouncer" parent="StartArea" unique_id=133232386 instance=ExtResource("12_6iyac")]
+position = Vector2(394, -551)
+
+[node name="Bouncer2" parent="StartArea" unique_id=1291483541 instance=ExtResource("12_6iyac")]
+position = Vector2(272, -607)
+
+[node name="Bouncer3" parent="StartArea" unique_id=1308431598 instance=ExtResource("12_6iyac")]
+position = Vector2(132, -656)
+
+[node name="Bouncer4" parent="StartArea" unique_id=462171012 instance=ExtResource("12_6iyac")]
+position = Vector2(-15, -674)
+
+[node name="Bouncer5" parent="StartArea" unique_id=1693792195 instance=ExtResource("12_6iyac")]
+position = Vector2(-184, -628)
+
+[node name="MajorFlippedSide" type="Node" parent="." unique_id=1991571050]
+
+[node name="ParticleArea2D" type="Area2D" parent="MajorFlippedSide" unique_id=954297183]
+position = Vector2(3830, 2040)
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+area_type = "Flipped Gravity"
+amount = 100
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MajorFlippedSide/ParticleArea2D" unique_id=664444351]
+shape = SubResource("RectangleShape2D_riqys")
+debug_color = Color(0.8863375, 0.00029860318, 0.8066901, 0.41960785)
+
+[node name="Top" type="Node" parent="MajorFlippedSide" unique_id=2024495191]
+
+[node name="ParticleArea2D2" type="Area2D" parent="MajorFlippedSide/Top" unique_id=683579763]
+position = Vector2(3986, -96)
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MajorFlippedSide/Top/ParticleArea2D2" unique_id=823552903]
+shape = SubResource("RectangleShape2D_1esiv")
+debug_color = Color(0.6007007, 0.54359823, 0, 0.41960785)
+
+[node name="LastLeftLine" type="StaticBody2D" parent="MajorFlippedSide/Top" unique_id=614706670 node_paths=PackedStringArray("path")]
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D2")
+polygon_color = Color(0.7632162, 5.3425134e-05, 0.59259766, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D2" type="Path2D" parent="MajorFlippedSide/Top/LastLeftLine" unique_id=671935989]
+curve = SubResource("Curve2D_u50mg")
+
+[node name="LastRightLine" type="StaticBody2D" parent="MajorFlippedSide/Top" unique_id=1538427431 node_paths=PackedStringArray("path")]
+script = ExtResource("6_21xkr")
+path = NodePath("")
+polygon_color = Color(0.7647059, 0, 0.5921569, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D2" type="Path2D" parent="MajorFlippedSide/Top/LastRightLine" unique_id=1599909367]
+curve = SubResource("Curve2D_cbgmd")
+
+[node name="Slingshot2D" parent="MajorFlippedSide/Top" unique_id=1000192353 instance=ExtResource("3_8gbba")]
+position = Vector2(3863, 53.99994)
+rotation = 1.4573499
+
+[node name="Slingshot2D2" parent="MajorFlippedSide/Top" unique_id=149209150 instance=ExtResource("3_8gbba")]
+position = Vector2(4075.9995, 54)
+rotation = 1.6842427
+activator_key = "D"
+rotate_direction = 2
+
+[node name="UnderStartArea" type="Node" parent="." unique_id=2129114780]
+
+[node name="ParticleArea2D" type="Area2D" parent="UnderStartArea" unique_id=1550532477]
+position = Vector2(338, 1116)
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+amount = 50
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UnderStartArea/ParticleArea2D" unique_id=1326674819]
+shape = SubResource("RectangleShape2D_qr0ht")
+debug_color = Color(0.59481084, 0.48864043, 0, 0.41960785)
+
+[node name="SmashButton2D" parent="UnderStartArea" unique_id=1110588854 instance=ExtResource("11_d1ilt")]
+position = Vector2(38, 934)
+rotation = -4.712389
+
+[node name="Slingshot2D" parent="UnderStartArea" unique_id=690159512 instance=ExtResource("3_8gbba")]
+position = Vector2(151, 1074)
+rotation = -1.8238691
+scale = Vector2(0.99999994, 0.99999994)
+activator_key = "D"
+
+[node name="Bouncer" parent="UnderStartArea" unique_id=67253349 instance=ExtResource("12_6iyac")]
+position = Vector2(25, 872)
+
+[node name="CollisionLine2D" type="StaticBody2D" parent="UnderStartArea" unique_id=789637170 node_paths=PackedStringArray("path")]
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+polygon_color = Color(1, 0, 1, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="UnderStartArea/CollisionLine2D" unique_id=1466220686]
+curve = SubResource("Curve2D_fdnlq")
+
+[node name="PinballPath2D" type="Path2D" parent="UnderStartArea" unique_id=1359582183 node_paths=PackedStringArray("custom_right_start", "custom_left_start", "custom_right_end", "custom_left_end")]
+curve = SubResource("Curve2D_jkdf5")
+script = ExtResource("7_6bp64")
+physics_material_override = SubResource("PhysicsMaterial_riqys")
+path_width = 40.0
+line_sizes = 5.0
+custom_fill_start = true
+custom_right_start = NodePath("RightStart")
+custom_left_start = NodePath("LeftStart")
+custom_fill_end = true
+custom_right_end = NodePath("RightEnd")
+custom_left_end = NodePath("LeftEnd")
+metadata/_custom_type_script = "uid://1e54lwfvx86h"
+
+[node name="RightStart" type="Marker2D" parent="UnderStartArea/PinballPath2D" unique_id=981547690]
+position = Vector2(246, 1574)
+
+[node name="LeftStart" type="Marker2D" parent="UnderStartArea/PinballPath2D" unique_id=1422902647]
+position = Vector2(121, 1596)
+
+[node name="RightEnd" type="Marker2D" parent="UnderStartArea/PinballPath2D" unique_id=1723643150]
+position = Vector2(115, 1110)
+
+[node name="LeftEnd" type="Marker2D" parent="UnderStartArea/PinballPath2D" unique_id=1221215580]
+position = Vector2(14, 1121)
+
+[node name="BoostArea2D" type="Area2D" parent="UnderStartArea" unique_id=636782358 node_paths=PackedStringArray("boost_to_position")]
+position = Vector2(151, 1480)
+script = ExtResource("13_fdnlq")
+boost_to_position = NodePath("BoostTo")
+metadata/_custom_type_script = "uid://bb1fjrf0tomer"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="UnderStartArea/BoostArea2D" unique_id=662934077]
+position = Vector2(104.79999, 64)
+polygon = PackedVector2Array(-95.79999, 8, -74.79999, 3, -93.79999, -101, -126.79999, -87)
+
+[node name="BoostTo" type="Marker2D" parent="UnderStartArea/BoostArea2D" unique_id=1129423725]
+position = Vector2(-27.200012, -115)
+
+[node name="BoostArea2D2" type="Area2D" parent="UnderStartArea" unique_id=637699868 node_paths=PackedStringArray("boost_to_position")]
+position = Vector2(77, 1183)
+script = ExtResource("13_fdnlq")
+boost_to_position = NodePath("BoostTo")
+metadata/_custom_type_script = "uid://bb1fjrf0tomer"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="UnderStartArea/BoostArea2D2" unique_id=998727276]
+polygon = PackedVector2Array(1, -50, -20, -46, -12, 57, 29, 47)
+
+[node name="BoostTo" type="Marker2D" parent="UnderStartArea/BoostArea2D2" unique_id=1045103190]
+position = Vector2(29, 113)
+
+[node name="Slingshot2D2" parent="UnderStartArea" unique_id=544166127 instance=ExtResource("3_8gbba")]
+position = Vector2(109.99997, 1771)
+rotation = -1.4748032
+rotate_direction = 2
+
+[node name="CollisionLine2D2" type="StaticBody2D" parent="UnderStartArea" unique_id=390114531 node_paths=PackedStringArray("path")]
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+polygon_color = Color(1, 1, 0, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="UnderStartArea/CollisionLine2D2" unique_id=1232944715]
+curve = SubResource("Curve2D_wsu2k")
+
+[node name="CollisionLine2D3" type="StaticBody2D" parent="UnderStartArea" unique_id=1795876637 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_h1bgf")
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+polygon_color = Color(1, 0, 0, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="UnderStartArea/CollisionLine2D3" unique_id=557482519]
+curve = SubResource("Curve2D_k12tt")
+
+[node name="Border" type="Node" parent="." unique_id=1729040362]
+
+[node name="BorderLineOne" type="StaticBody2D" parent="Border" unique_id=2143529971 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_wsu2k")
+script = ExtResource("6_21xkr")
+path = NodePath("BorderOne")
+path_width = 20.0
+polygon_color = Color(0, 0, 0, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="BorderOne" type="Path2D" parent="Border/BorderLineOne" unique_id=1858527541]
+curve = SubResource("Curve2D_hptm8")
+
+[node name="BorderLineTwo" type="StaticBody2D" parent="Border" unique_id=1447665384 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_jkdf5")
+script = ExtResource("6_21xkr")
+path = NodePath("BorderTwo")
+path_width = 20.0
+polygon_color = Color(0, 0, 0, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="BorderTwo" type="Path2D" parent="Border/BorderLineTwo" unique_id=865512759]
+curve = SubResource("Curve2D_d1ilt")
+
+[node name="BorderLineThree" type="StaticBody2D" parent="Border" unique_id=1098839342 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_k12tt")
+script = ExtResource("6_21xkr")
+path = NodePath("BorderThree")
+path_width = 20.0
+polygon_color = Color(0, 0, 0, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="BorderThree" type="Path2D" parent="Border/BorderLineThree" unique_id=1293311243]
+curve = SubResource("Curve2D_6iyac")
+
+[node name="TopLeft" type="Node" parent="." unique_id=1629255618]
+
+[node name="ParticleArea2D" type="Area2D" parent="TopLeft" unique_id=1000234387]
+position = Vector2(1329, 883)
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+area_type = "Bouncy"
+amount = 25
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopLeft/ParticleArea2D" unique_id=1477607675]
+shape = SubResource("RectangleShape2D_6f8o3")
+debug_color = Color(0.30701494, 0.6275084, 0, 0.41960785)
+
+[node name="SmashButton2D" parent="TopLeft" unique_id=1640324499 instance=ExtResource("11_d1ilt")]
+position = Vector2(1106, 1270)
+rotation = 0.20943952
+
+[node name="PinballPath2D" type="Path2D" parent="TopLeft" unique_id=1281210079 node_paths=PackedStringArray("custom_right_start", "custom_left_start")]
+curve = SubResource("Curve2D_h1bgf")
+script = ExtResource("7_6bp64")
+physics_material_override = SubResource("PhysicsMaterial_fdnlq")
+path_width = 60.0
+color_lines = Color(0, 0.8352941, 0, 1)
+color_background = Color(0, 0.35686275, 0, 1)
+custom_fill_start = true
+custom_right_start = NodePath("StartRight")
+custom_left_start = NodePath("StartLeft")
+metadata/_custom_type_script = "uid://1e54lwfvx86h"
+
+[node name="StartRight" type="Marker2D" parent="TopLeft/PinballPath2D" unique_id=1093575787]
+position = Vector2(1298, 1096)
+
+[node name="StartLeft" type="Marker2D" parent="TopLeft/PinballPath2D" unique_id=1583327049]
+position = Vector2(1120, 1034)
+
+[node name="BoostArea2D" type="Area2D" parent="TopLeft" unique_id=309564504 node_paths=PackedStringArray("boost_to_position")]
+position = Vector2(1224, 1009)
+script = ExtResource("13_fdnlq")
+boost_to_position = NodePath("Marker2D")
+metadata/_custom_type_script = "uid://bb1fjrf0tomer"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="TopLeft/BoostArea2D" unique_id=298900496]
+polygon = PackedVector2Array(-2, 22, 23, 38, 48, -72, 30, -79)
+
+[node name="Marker2D" type="Marker2D" parent="TopLeft/BoostArea2D" unique_id=1667818509]
+position = Vector2(59, -190)
+
+[node name="BoostArea2D2" type="Area2D" parent="TopLeft" unique_id=1191331105 node_paths=PackedStringArray("boost_to_position")]
+position = Vector2(1318, 800)
+script = ExtResource("13_fdnlq")
+boost_to_position = NodePath("Marker2D")
+metadata/_custom_type_script = "uid://bb1fjrf0tomer"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="TopLeft/BoostArea2D2" unique_id=1991600786]
+polygon = PackedVector2Array(12, -34, -22, -30, -5, 43, 27, 35)
+
+[node name="Marker2D" type="Marker2D" parent="TopLeft/BoostArea2D2" unique_id=1330768442]
+position = Vector2(235, 2)
+
+[node name="Bouncer" parent="TopLeft" unique_id=1201283734 instance=ExtResource("12_6iyac")]
+position = Vector2(1242, 1110)
+
+[node name="Bouncer2" parent="TopLeft" unique_id=1674915713 instance=ExtResource("12_6iyac")]
+position = Vector2(1266, 804)
+
+[node name="UpperMiddle" type="Node" parent="." unique_id=1734371099]
+
+[node name="ParticleArea2D" type="Area2D" parent="UpperMiddle" unique_id=622806880]
+position = Vector2(2542, 1452)
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+area_type = "Fast"
+amount = 25
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperMiddle/ParticleArea2D" unique_id=1447812088]
+shape = SubResource("RectangleShape2D_2r0jt")
+debug_color = Color(0.34914896, 0.48400134, 1, 0.41960785)
+
+[node name="ParticleArea2D2" type="Area2D" parent="UpperMiddle" unique_id=205398444]
+position = Vector2(2858, 1864)
+rotation = 0.3926991
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+area_type = "Flipped Gravity"
+amount = 13
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperMiddle/ParticleArea2D2" unique_id=1050417554]
+position = Vector2(2.670288e-05, -0.00019836426)
+shape = SubResource("RectangleShape2D_xvofd")
+debug_color = Color(0.8429766, 0.001075626, 0.9176926, 0.41960785)
+
+[node name="ParticleArea2D3" type="Area2D" parent="UpperMiddle" unique_id=653370495]
+position = Vector2(2407, 1933)
+rotation = 0.40142572
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+area_type = "Fast"
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperMiddle/ParticleArea2D3" unique_id=604972200]
+position = Vector2(6.2942505e-05, -5.5909157e-05)
+shape = SubResource("RectangleShape2D_jyycw")
+debug_color = Color(0.27160093, 0.5019068, 1, 0.41960785)
+
+[node name="LeftWallTop" type="StaticBody2D" parent="UpperMiddle" unique_id=919179035 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_6f8o3")
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+polygon_color = Color(0, 1, 1, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="UpperMiddle/LeftWallTop" unique_id=569823508]
+curve = SubResource("Curve2D_b3802")
+
+[node name="RightWallTop" type="StaticBody2D" parent="UpperMiddle" unique_id=290191752 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_sn0t7")
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+polygon_color = Color(0, 1, 1, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="UpperMiddle/RightWallTop" unique_id=1395820656]
+curve = SubResource("Curve2D_fevyy")
+
+[node name="LeftWallBottom" type="StaticBody2D" parent="UpperMiddle" unique_id=483621821 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_b3802")
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+polygon_color = Color(0, 1, 1, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="UpperMiddle/LeftWallBottom" unique_id=1728692926]
+curve = SubResource("Curve2D_hibaj")
+
+[node name="RightWallBottom" type="StaticBody2D" parent="UpperMiddle" unique_id=1345724294 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_fevyy")
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+polygon_color = Color(0, 1, 1, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="UpperMiddle/RightWallBottom" unique_id=1283606611]
+curve = SubResource("Curve2D_pdsj5")
+
+[node name="MiddleBouncyLine" type="StaticBody2D" parent="UpperMiddle" unique_id=1894822694 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_qr0ht")
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+polygon_color = Color(0, 1, 0.50980395, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="UpperMiddle/MiddleBouncyLine" unique_id=1744622353]
+curve = SubResource("Curve2D_ee4r6")
+
+[node name="ParticleArea2D4" type="Area2D" parent="UpperMiddle" unique_id=1779874778]
+position = Vector2(2584, 1845.9999)
+rotation = 0.41887903
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+area_type = "Fast"
+amount = 4
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperMiddle/ParticleArea2D4" unique_id=496737107]
+position = Vector2(0.0002784729, 7.247925e-05)
+shape = SubResource("RectangleShape2D_c0dwe")
+debug_color = Color(0.30598417, 0.49474484, 1, 0.41960785)
+
+[node name="SmashButton2D" parent="UpperMiddle" unique_id=1462797724 instance=ExtResource("11_d1ilt")]
+position = Vector2(2469, 1579)
+rotation = 3.8309977
+
+[node name="MashButtonBaseLine" type="StaticBody2D" parent="UpperMiddle" unique_id=1185462058 node_paths=PackedStringArray("path")]
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+polygon_color = Color(0, 1, 0.50980395, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="UpperMiddle/MashButtonBaseLine" unique_id=833893978]
+curve = SubResource("Curve2D_gt3je")
+
+[node name="MiddleLeftSlingshot" parent="UpperMiddle" unique_id=1022368685 instance=ExtResource("3_8gbba")]
+position = Vector2(2137, 1614.0001)
+rotation = -0.37524575
+rotate_direction = 2
+
+[node name="NormalRightSlingshot" parent="UpperMiddle" unique_id=567645939 instance=ExtResource("3_8gbba")]
+position = Vector2(2942.0002, 1583.0001)
+rotation = -2.8099802
+activator_key = "D"
+
+[node name="ReversedRightSlingshot" parent="UpperMiddle" unique_id=1827070989 instance=ExtResource("3_8gbba")]
+position = Vector2(2767, 1771.9999)
+rotation = 0.42760566
+rotate_direction = 1
+
+[node name="BottomLeftSlingshot" parent="UpperMiddle" unique_id=1250138458 instance=ExtResource("3_8gbba")]
+position = Vector2(2439, 2031)
+rotation = -1.3089969
+rotate_direction = 2
+
+[node name="BottomRightSlingshot" parent="UpperMiddle" unique_id=41070711 instance=ExtResource("3_8gbba")]
+position = Vector2(2548, 2031)
+rotation = -1.8325957
+activator_key = "D"
+
+[node name="MiddleCollisionLine" type="StaticBody2D" parent="UpperMiddle" unique_id=1734005714 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_hibaj")
+script = ExtResource("6_21xkr")
+path = NodePath("MiddlePinballPath")
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="MiddlePinballPath" type="Path2D" parent="UpperMiddle/MiddleCollisionLine" unique_id=1822884696]
+curve = SubResource("Curve2D_3pmx8")
+script = ExtResource("7_6bp64")
+physics_material_override = SubResource("PhysicsMaterial_u50mg")
+path_width = 100.0
+metadata/_custom_type_script = "uid://1e54lwfvx86h"
+
+[node name="MiddleLineRightBoost" type="Area2D" parent="UpperMiddle" unique_id=1856390883 node_paths=PackedStringArray("boost_to_position")]
+position = Vector2(2523, 1908)
+script = ExtResource("13_fdnlq")
+boost_to_position = NodePath("Marker2D")
+metadata/_custom_type_script = "uid://bb1fjrf0tomer"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperMiddle/MiddleLineRightBoost" unique_id=1366099150]
+position = Vector2(-5, -91)
+shape = SubResource("RectangleShape2D_sn0t7")
+
+[node name="Marker2D" type="Marker2D" parent="UpperMiddle/MiddleLineRightBoost" unique_id=1596899984]
+position = Vector2(16, -249)
+
+[node name="MiddleLineLeftBoost" type="Area2D" parent="UpperMiddle" unique_id=216575634 node_paths=PackedStringArray("boost_to_position")]
+position = Vector2(2456, 1907)
+scale = Vector2(0.99999994, 0.99999994)
+script = ExtResource("13_fdnlq")
+boost_to_position = NodePath("Marker2D")
+metadata/_custom_type_script = "uid://bb1fjrf0tomer"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperMiddle/MiddleLineLeftBoost" unique_id=80094156]
+position = Vector2(14, -92)
+shape = SubResource("RectangleShape2D_sn0t7")
+
+[node name="Marker2D" type="Marker2D" parent="UpperMiddle/MiddleLineLeftBoost" unique_id=1042070816]
+position = Vector2(47, -258)
+
+[node name="MiddleBlockerLine" type="StaticBody2D" parent="UpperMiddle" unique_id=1446062947 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_1esiv")
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+polygon_color = Color(0, 1, 0, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="UpperMiddle/MiddleBlockerLine" unique_id=815213995]
+position = Vector2(-85.06445, -181.79565)
+scale = Vector2(1.032258, 1.1532847)
+curve = SubResource("Curve2D_1w6v2")
+
+[node name="Bouncer" parent="UpperMiddle" unique_id=532245157 instance=ExtResource("12_6iyac")]
+position = Vector2(2860, 1804)
+
+[node name="Slingshot2D" parent="UpperMiddle" unique_id=1752553824 instance=ExtResource("3_8gbba")]
+position = Vector2(2728.9998, 1583)
+rotation = -1.3439035
+rotate_direction = 2
+
+[node name="CollisionLine2D" type="StaticBody2D" parent="UpperMiddle" unique_id=467053752 node_paths=PackedStringArray("path")]
+script = ExtResource("6_21xkr")
+path = NodePath("PinballPath2D")
+polygon_color = Color(0, 0, 1, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="PinballPath2D" type="Path2D" parent="UpperMiddle/CollisionLine2D" unique_id=778406653 node_paths=PackedStringArray("custom_right_end", "custom_left_end")]
+curve = SubResource("Curve2D_ueoa1")
+script = ExtResource("7_6bp64")
+physics_material_override = SubResource("PhysicsMaterial_6vcvc")
+path_width = 100.0
+color_lines = Color(0, 0, 1, 1)
+color_background = Color(0, 0.3529412, 0.8392157, 1)
+custom_right_end = NodePath("RightEnd")
+custom_left_end = NodePath("LeftEnd")
+metadata/_custom_type_script = "uid://1e54lwfvx86h"
+
+[node name="RightEnd" type="Marker2D" parent="UpperMiddle/CollisionLine2D/PinballPath2D" unique_id=1931416097]
+position = Vector2(3109, 1054)
+
+[node name="LeftEnd" type="Marker2D" parent="UpperMiddle/CollisionLine2D/PinballPath2D" unique_id=520292193]
+position = Vector2(2697, 1042)
+
+[node name="BoostArea2D" type="Area2D" parent="UpperMiddle" unique_id=782340971 node_paths=PackedStringArray("boost_to_position")]
+position = Vector2(2825, 1415)
+rotation = 0.37524578
+script = ExtResource("13_fdnlq")
+boost_to_position = NodePath("Marker2D")
+metadata/_custom_type_script = "uid://bb1fjrf0tomer"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperMiddle/BoostArea2D" unique_id=212498658]
+position = Vector2(-7.4150867, -2.4530084)
+shape = SubResource("RectangleShape2D_78ykq")
+
+[node name="Marker2D" type="Marker2D" parent="UpperMiddle/BoostArea2D" unique_id=1432557251]
+position = Vector2(-11.077358, -118.16215)
+
+[node name="BoostArea2D2" type="Area2D" parent="UpperMiddle" unique_id=1638980533]
+position = Vector2(2871.0002, 1431)
+rotation = 0.3577925
+script = ExtResource("13_fdnlq")
+metadata/_custom_type_script = "uid://bb1fjrf0tomer"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="UpperMiddle/BoostArea2D2" unique_id=15331001]
+position = Vector2(-2.5737019, -1.1729689)
+shape = SubResource("RectangleShape2D_x5kjr")
+
+[node name="Marker2D" type="Marker2D" parent="UpperMiddle/BoostArea2D2" unique_id=684918088]
+position = Vector2(-8.524393, -139.87254)
+
+[node name="Bouncer2" parent="UpperMiddle" unique_id=780413922 instance=ExtResource("12_6iyac")]
+position = Vector2(2563, 1581)
+
+[node name="MiddleTop" type="Node" parent="." unique_id=1906323120]
+
+[node name="ParticleArea2D" type="Area2D" parent="MiddleTop" unique_id=373527727]
+position = Vector2(2400, 823)
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+amount = 20
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MiddleTop/ParticleArea2D" unique_id=561596946]
+shape = SubResource("RectangleShape2D_rkt6e")
+debug_color = Color(0.63196903, 0.5292093, 0, 0.41960785)
+
+[node name="CollisionLine2D" type="StaticBody2D" parent="MiddleTop" unique_id=1268352349 node_paths=PackedStringArray("path")]
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+polygon_color = Color(0, 0, 1, 1)
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="MiddleTop/CollisionLine2D" unique_id=2066914095]
+curve = SubResource("Curve2D_6vcvc")
+
+[node name="BoostArea2D" type="Area2D" parent="MiddleTop" unique_id=1777279554 node_paths=PackedStringArray("boost_to_position")]
+position = Vector2(2873, 1075)
+script = ExtResource("13_fdnlq")
+boost_to_position = NodePath("Marker2D")
+metadata/_custom_type_script = "uid://bb1fjrf0tomer"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MiddleTop/BoostArea2D" unique_id=1362017965]
+polygon = PackedVector2Array(25, 7, -38, -15, -29, -55, 30, -33)
+
+[node name="Marker2D" type="Marker2D" parent="MiddleTop/BoostArea2D" unique_id=1386579645]
+position = Vector2(-175, -80)
+
+[node name="BoostArea2D2" type="Area2D" parent="MiddleTop" unique_id=1808143306 node_paths=PackedStringArray("boost_to_position")]
+position = Vector2(2947, 1079)
+script = ExtResource("13_fdnlq")
+boost_to_position = NodePath("Marker2D")
+metadata/_custom_type_script = "uid://bb1fjrf0tomer"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MiddleTop/BoostArea2D2" unique_id=1736943986]
+polygon = PackedVector2Array(-2, -31, 46, -48, 53, -9, 3, 12)
+
+[node name="Marker2D" type="Marker2D" parent="MiddleTop/BoostArea2D2" unique_id=933941650]
+position = Vector2(151, -54)
+
+[node name="MiddleLeft" type="Node" parent="." unique_id=830472152]
+
+[node name="ParticleArea2D" type="Area2D" parent="MiddleLeft" unique_id=376208842]
+position = Vector2(1816, 1281)
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MiddleLeft/ParticleArea2D" unique_id=1520669417]
+shape = SubResource("RectangleShape2D_5whnb")
+debug_color = Color(0.64318216, 0.52370465, 7.70092e-07, 0.41960785)
+
+[node name="ParticleArea2D2" type="Area2D" parent="MiddleLeft" unique_id=47478620]
+position = Vector2(1486, 1565)
+script = ExtResource("2_8gbba")
+particle_material = ExtResource("3_jjvhh")
+amount = 15
+metadata/_custom_type_script = "uid://c5egcyasojqn5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MiddleLeft/ParticleArea2D2" unique_id=686903111]
+shape = SubResource("RectangleShape2D_pxpx2")
+debug_color = Color(0.65487784, 0.5181554, 0, 0.41960785)
+
+[node name="CollisionLine2D" type="StaticBody2D" parent="MiddleLeft" unique_id=982402212 node_paths=PackedStringArray("path")]
+physics_material_override = SubResource("PhysicsMaterial_2r0jt")
+script = ExtResource("6_21xkr")
+path = NodePath("Path2D")
+path_width = 14.0
+metadata/_custom_type_script = "uid://bhx27pgatealw"
+
+[node name="Path2D" type="Path2D" parent="MiddleLeft/CollisionLine2D" unique_id=393011820]
+curve = SubResource("Curve2D_7k868")
+
+[node name="Bouncer" parent="." unique_id=1713178352 instance=ExtResource("12_6iyac")]
+position = Vector2(1974, 1454)
+
+[node name="Bouncer2" parent="." unique_id=1390859871 instance=ExtResource("12_6iyac")]
+position = Vector2(1959, 1404)
+
+[node name="Bouncer3" parent="." unique_id=1244222602 instance=ExtResource("12_6iyac")]
+position = Vector2(1938, 1362)

@@ -1,0 +1,5 @@
+[gd_resource type="Environment" format=3 uid="uid://dxja73q1j8sqp"]
+
+[resource]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)

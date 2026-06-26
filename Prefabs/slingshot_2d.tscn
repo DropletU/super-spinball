@@ -26,9 +26,9 @@ shape = SubResource("RectangleShape2D_8gbba")
 gizmo_extents = 9.0
 
 [node name="ClockwiseEndMarker" type="Marker2D" parent="." unique_id=98109359]
-position = Vector2(0, -68)
+position = Vector2(0, -36)
 gizmo_extents = 5.0
 
 [node name="AntiClockwiseEndMarker" type="Marker2D" parent="." unique_id=606816865]
-position = Vector2(0, 68)
+position = Vector2(0, 36)
 gizmo_extents = 5.0

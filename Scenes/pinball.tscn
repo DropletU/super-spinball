@@ -13,6 +13,7 @@ radius = 6.5
 rotation = -0.0018750186
 mass = 0.08
 physics_material_override = SubResource("PhysicsMaterial_jjgbg")
+continuous_cd = 2
 contact_monitor = true
 max_contacts_reported = 4092
 script = ExtResource("1_51l48")
