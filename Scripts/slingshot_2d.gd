@@ -50,6 +50,7 @@ func set_rotate_dir(rotate_dir):
 		RotateDirs.ANTICLOCKWISE:
 			set_offset_from_rotation(-1)
 			rotate_direction=rotate_dir
+			$Sprite2D.flip_v=true
 		_:
 			set_offset_from_rotation(1)
 			rotate_direction=RotateDirs.CLOCKWISE

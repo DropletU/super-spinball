@@ -16,6 +16,7 @@ class_name CollisionLine2D
 
 func _ready() -> void:
 	if not path:
+		assert(false, "'" + self.name + "'" + " does not have a Path2D set on its export member 'path'. Parent is " + get_parent().name + ".")
 		return
 	var path_points: PackedVector2Array
 	for i in path.curve.point_count:

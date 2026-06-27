@@ -3,6 +3,7 @@ extends Area2D
 class_name BoostArea2D
 
 @export var boost_to_position: Marker2D
+@export var account_for_direction: = true
 
 func _ready() -> void:
 	for child in get_children():
@@ -23,7 +24,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if boost_to_position:
 		boost_direction = (boost_to_position.global_position-global_position).normalized()
 	
-	if movement_direction.dot(boost_direction) < 0:
+	if movement_direction.dot(boost_direction) < 0 and account_for_direction:
 		return
 	
 	if boost_to_position:
