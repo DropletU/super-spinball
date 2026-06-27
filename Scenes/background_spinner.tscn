@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://r5h2vb15mopd"]
+
+[ext_resource type="Script" uid="uid://b4273qj762h2q" path="res://Scripts/background_spinner.gd" id="1_nary4"]
+
+[node name="BackgroundSpinner" type="AnimatableBody2D" unique_id=1195794942]
+script = ExtResource("1_nary4")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=269599626]
+color = Color(0.41177416, 0.000117390904, 0.41177127, 0.22352941)
+polygon = PackedVector2Array(-275, -275, -275, -3500, 275, -3500, 275, -275, 3500, -275, 3500, 275, 275, 275, 275, 3500, -275, 3500, -275, 275, -3500, 275, -3500, -275)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1139440454]
+build_mode = 1
+polygon = PackedVector2Array(-550, -3500, 550, -3500, 550, -2400, -550, -2400)
+disabled = true

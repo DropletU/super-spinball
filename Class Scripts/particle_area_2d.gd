@@ -55,16 +55,12 @@ func _on_body_entered(body: Node):
 		match area_type:
 			"Normal":
 				body.full_reset()
-				GameManager.tween_background_color(Color(0.179, 0.172, 0.163, 1.0))
 			"Bouncy":
 				body.set_bounce(0.3)
-				GameManager.tween_background_color(Color(0.0, 0.352, 0.0, 1.0))
 			"Fast":
 				body.set_friction(0.4)
-				GameManager.tween_background_color(Color(0.0, 0.548, 0.548, 1.0))
 			"Flipped Gravity":
 				body.flip_gravity()
-				GameManager.tween_background_color(Color(0.59, 0.0, 0.59, 1.0))
 	
 
 func _on_body_exited(body: Node):

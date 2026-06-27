@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://33dkc1hpfkw6" path="res://Prefabs/smash_button_2d.tscn" id="11_d1ilt"]
 [ext_resource type="PackedScene" uid="uid://sciwlbgughb7" path="res://Prefabs/bouncer.tscn" id="12_6iyac"]
 [ext_resource type="Script" uid="uid://bb1fjrf0tomer" path="res://Class Scripts/boost_area_2d.gd" id="13_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://r5h2vb15mopd" path="res://Scenes/background_spinner.tscn" id="14_jkdf5"]
 
 [sub_resource type="Resource" id="Resource_jjvhh"]
 script = ExtResource("9_d1ilt")
@@ -385,11 +386,17 @@ point_count = 2
 top_level = true
 position = Vector2(-716, -451.00006)
 
+[node name="BackgroundSpinner" parent="." unique_id=1195794942 instance=ExtResource("14_jkdf5")]
+z_index = -2
+position = Vector2(2344, 1505)
+
+[node name="Marker2D" type="Marker2D" parent="BackgroundSpinner" unique_id=929910713]
+position = Vector2(16, -2988)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1497147813]
 top_level = true
-position = Vector2(-716, -451.00006)
+position = Vector2(2360, -1483)
 ignore_rotation = false
-limit_left = -1300
 editor_draw_limits = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=151148329]
@@ -399,7 +406,7 @@ script = ExtResource("7_ynf5e")
 
 [node name="PhantomCamera2D" type="Node2D" parent="." unique_id=1061458726]
 top_level = true
-position = Vector2(-716, -451.00006)
+position = Vector2(2360, -1483)
 script = ExtResource("8_hptm8")
 follow_mode = 5
 tween_resource = SubResource("Resource_jjvhh")
@@ -408,7 +415,6 @@ follow_damping = true
 dead_zone_width = 0.1
 dead_zone_height = 0.1
 draw_limits = true
-limit_left = -1300
 
 [node name="WorldBoundaryArea" type="Area2D" parent="." unique_id=566157936]
 position = Vector2(0, 2951)
@@ -1075,7 +1081,7 @@ position = Vector2(14, -92)
 shape = SubResource("RectangleShape2D_sn0t7")
 
 [node name="Marker2D" type="Marker2D" parent="MiddleRight/MiddleLineLeftBoost" unique_id=1042070816]
-position = Vector2(47, -258)
+position = Vector2(30, -260)
 
 [node name="MiddleBlockerLine" type="StaticBody2D" parent="MiddleRight" unique_id=1446062947 node_paths=PackedStringArray("path")]
 physics_material_override = SubResource("PhysicsMaterial_1esiv")

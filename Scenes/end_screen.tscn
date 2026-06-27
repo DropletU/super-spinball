@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://budimvp8vo1vs"]
+
+[ext_resource type="Script" uid="uid://clan2ng8gnuhc" path="res://Scripts/end_screen.gd" id="1_1gwaw"]
+[ext_resource type="Texture2D" uid="uid://u45p34nmvqyb" path="res://Assets/earth black.jpg" id="2_bhpww"]
+[ext_resource type="Texture2D" uid="uid://cme0210hptpki" path="res://Assets/Pinball.png" id="6_fi2y0"]
+
+[node name="EndScreen" type="Node2D" unique_id=1954440095]
+script = ExtResource("1_1gwaw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=337941401]
+zoom = Vector2(0.03, 0.03)
+editor_draw_limits = true
+
+[node name="EarthBlack" type="Sprite2D" parent="." unique_id=667052818]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-2.3841858e-07, -1.1920929e-07)
+scale = Vector2(126.63511, 126.63514)
+texture = ExtResource("2_bhpww")
+
+[node name="Node2D" type="Node2D" parent="EarthBlack" unique_id=1352448095]
+position = Vector2(1.8827209e-09, 9.413602e-10)
+scale = Vector2(0.023690112, 0.023690104)
+
+[node name="Sprite2D" type="Sprite2D" parent="EarthBlack/Node2D" unique_id=278878426]
+position = Vector2(0, -1930.0001)
+texture = ExtResource("6_fi2y0")

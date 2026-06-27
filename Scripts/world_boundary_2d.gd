@@ -8,5 +8,5 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node):
 	if body.is_in_group("Pinball"):
-		body.queue_free()
+		GameManager.kill_pinball()
 	
